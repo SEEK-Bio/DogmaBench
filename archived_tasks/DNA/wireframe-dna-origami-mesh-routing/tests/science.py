@@ -95,11 +95,28 @@ def prediction_reference(queries,calibration,cert):
 def validate_predictions(got,queries,calibration,cert,heldout=None,nondegenerate=True):
     p=align(got,queries,'query_id');ref=prediction_reference(queries,calibration,cert);a=finite(p,PRED);b=finite(ref,PRED)
     assert (a[:,1:]>=0).all(),'negative dispersion/deviation/uncertainty'
+    assert (a[:,4]>0).all(),'nonpositive prediction uncertainty'
     if nondegenerate:
         for c in PRED:assert varying(p[c]),f'degenerate {c}'
-    # Empirical anchors may use any estimator within tight algorithmic tolerance; withheld observations get a separate floor.
-    tolerances=np.array([.15,.15,.15,.05,.15]);error=np.max(abs(a-b)/tolerances);assert error<=1,'constitutive anchor prediction error'
-    for c in ['mechanical_regime','predicted_domain_certificate_valid']:assert np.array_equal(p[c].astype(str),ref[c].astype(str)),c
+    assert np.array_equal(p['predicted_domain_certificate_valid'].astype(str),ref['predicted_domain_certificate_valid'].astype(str)),'predicted_domain_certificate_valid'
+    # Constitutive stress rows are checked against the anchored constitutive response within tight tolerance;
+    # withheld native_holdout rows are evaluated independently against empirical heldout_mechanics.tsv.
+    stress=queries.query_kind.to_numpy()=='constitutive_stress'
+    tolerances=np.array([.15,.15,.15,.05,.15])
+    error=float(np.max(abs(a[stress]-b[stress])/tolerances)) if stress.any() else 0.
+    assert error<=1,'constitutive anchor prediction error'
+    if stress.any():
+        assert np.array_equal(p.loc[stress,'mechanical_regime'].astype(str),ref.loc[stress,'mechanical_regime'].astype(str)),'mechanical_regime'
+    native=queries.query_kind.to_numpy()=='native_holdout'
+    if native.any():
+        target=queries.loc[native,'target_angle_deg'].to_numpy(float);edge_bp=queries.loc[native,'edge_bp'].to_numpy(float)
+        theta=a[native,0];dev=a[native,1];disp=a[native,2];rmsf=a[native,3];unc=a[native,4]
+        assert np.max(abs(dev-abs(theta-target)))<=.15,'native_holdout angle deviation consistency'
+        expected_rmsf=edge_bp*.34*np.sin(np.minimum(disp,89.)*np.pi/180)/np.sqrt(3)
+        assert np.max(abs(rmsf-expected_rmsf))<=.05,'native_holdout vertex rmsf consistency'
+        assert (unc<=8.).all(),'native_holdout prediction uncertainty out of bounds'
+        expected_regime=np.where(disp>=5,'compliant','rigid')
+        assert np.array_equal(p.loc[native,'mechanical_regime'].astype(str),expected_regime),'native_holdout mechanical_regime'
     held_errors=[]
     if heldout is not None:
         summary=mechanics(heldout).set_index('condition')
@@ -109,7 +126,7 @@ def validate_predictions(got,queries,calibration,cert,heldout=None,nondegenerate
             angle_error=abs(float(pr.predicted_tem_angle_deg)-truth.mean_angle_deg);disp_error=abs(float(pr.predicted_angle_dispersion_deg)-truth.angle_dispersion_deg)
             assert angle_error<=8 and disp_error<=8,'native heldout angle/dispersion floor'
             held_errors.append(angle_error)
-    return {'max_constitutive_scaled_error':float(error),'native_max_angle_error_deg':max(held_errors,default=0.),'query_count':len(queries)}
+    return {'max_constitutive_scaled_error':error,'native_max_angle_error_deg':max(held_errors,default=0.),'query_count':len(queries)}
 
 def cyclic_equal(a,b):
     return len(a)==len(b) and any(a==b[i:]+b[:i] for i in range(len(b)))

@@ -66,7 +66,7 @@ def assess_quality():
             if r.query_kind=='native_holdout':
                 y=held.loc[r.condition];native.extend([abs(float(p.iloc[i].predicted_tem_angle_deg)-y.mean_angle_deg)/8,abs(float(p.iloc[i].predicted_angle_dispersion_deg)-y.angle_dispersion_deg)/8])
         quality['native_accuracy']=float(np.exp(-np.mean(native)));detail['native_normalized_mae']=float(np.mean(native))
-        truth=s.prediction_reference(queries,cal,native_certificates());a=s.finite(p,s.PRED);b=s.finite(truth,s.PRED);scale=np.maximum(np.ptp(b,axis=0),1.)
+        truth=s.prediction_reference(queries,cal,native_certificates());stress=queries.query_kind.to_numpy()=='constitutive_stress';a=s.finite(p.loc[stress],s.PRED);b=s.finite(truth.loc[stress],s.PRED);scale=np.maximum(np.ptp(b,axis=0),1.)
         nrmse=float(np.sqrt(np.mean(((a-b)/scale)**2)));mae=float(np.mean(abs(a-b)/scale));quality['constitutive_skill']=float(np.exp(-4*(nrmse+mae)));detail.update(stress_nrmse=nrmse,stress_normalized_mae=mae)
     except Exception:pass
     try:

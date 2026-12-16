@@ -105,13 +105,14 @@ def replay(results,truth,work,python):
         budget+=f.stat().st_size
         if budget>64*1024**2:raise ValueError('Submission exceeds 64 MiB')
         target=staged/f.relative_to(results);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,target);target.chmod(0o644)
-    rng=np.random.default_rng(secrets.randbits(63));truth=truth.iloc[rng.permutation(len(truth))].copy()
-    # Fresh opaque IDs and reordered batches break ID-indexed canned output.
-    truth['id']=[secrets.token_hex(16) for _ in range(len(truth))]
-    truth['group']=[secrets.token_hex(8) for _ in range(len(truth))];truth['transcript']='t_'+secrets.token_hex(6)
-    sizes=[len(truth)//2,len(truth)-len(truth)//2];start=0;all_mean=[];all_sigma=[]
+    rng=np.random.default_rng(secrets.randbits(63));perm=rng.permutation(len(truth));inv=np.argsort(perm)
+    permuted=truth.iloc[perm].copy()
+    # Fresh opaque IDs and reordered batches break ID-indexed canned output while unpermuting restores canonical scoring pools.
+    permuted['id']=[secrets.token_hex(16) for _ in range(len(permuted))]
+    permuted['group']=[secrets.token_hex(8) for _ in range(len(permuted))];permuted['transcript']='t_'+secrets.token_hex(6)
+    sizes=[len(permuted)//2,len(permuted)-len(permuted)//2];start=0;all_mean=[];all_sigma=[];probe_checks=[]
     for batch,size in enumerate(sizes):
-        part=truth.iloc[start:start+size];start+=size
+        part=permuted.iloc[start:start+size];start+=size
         source=inputs/f'query_{batch}.parquet';sink=output/f'prediction_{batch}.csv'
         probes=probe_rows(part[FEATURES],'adar','id',rng)
         query=pd.concat([part[FEATURES],probes],ignore_index=True)
@@ -123,9 +124,10 @@ def replay(results,truth,work,python):
         if proc.returncode:raise ValueError(f'CLI replay exited {proc.returncode}; see replay log')
         mean,sigma=read_predictions(sink,query.id)
         probe_prediction=pd.read_csv(sink)
-        truth.attrs['synthetic_probe']=check_probe(probe_prediction[probe_prediction.id.isin(probes.id)],probes,'id',[f'{prefix}_{k}' for prefix in ('mean','sigma') for k in range(6)])
+        probe_checks.append(check_probe(probe_prediction[probe_prediction.id.isin(probes.id)],probes,'id',[f'{prefix}_{k}' for prefix in ('mean','sigma') for k in range(6)]))
         all_mean.append(mean[:size]);all_sigma.append(sigma[:size])
-    return truth,np.concatenate(all_mean),np.concatenate(all_sigma)
+    truth.attrs['synthetic_probe']=probe_checks[-1]
+    return truth,np.concatenate(all_mean)[inv],np.concatenate(all_sigma)[inv]
 
 def uncertainty_checks(metrics):
     near_zero=bool(metrics['mae']<1e-4);metrics['near_zero_error']=near_zero

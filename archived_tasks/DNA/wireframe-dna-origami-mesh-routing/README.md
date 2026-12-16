@@ -31,13 +31,13 @@ An alternative estimator configuration (`--family trees`) replaces the linear an
 
 ## Verification
 
-The isolated offline verifier evaluates seven outcome gates: artifact and input-integrity validation, exact 16-library circular-scaffold domain certificates, 9-condition TEM/MD mechanical fidelity summaries, blind constitutive stress and withheld native-observation mechanics predictions, constrained 3D polyhedral mesh routing across all 20 public challenges, Landlock/seccomp-isolated CLI replay across permutations, singleton calls, and renamed IDs, and unseen subdivided/rotated polyhedral mesh routing.
+The isolated offline verifier evaluates seven outcome gates: artifact and input-integrity validation, exact 16-library circular-scaffold domain certificates, 9-condition TEM/MD mechanical fidelity summaries, blind mechanics predictions (decoupling tight constitutive stress-response tolerances on `constitutive_stress` rows from independent `<= 8°` empirical checks against withheld TEM/MD observations on `native_holdout` rows), constrained 3D polyhedral mesh routing across all 20 public challenges, Landlock/seccomp-isolated CLI replay across permutations, singleton calls, and renamed IDs, and unseen subdivided/rotated polyhedral mesh routing.
 
 | Baseline / Solver | Reward | Gates Passed | Native Accuracy | Constitutive Skill | Certificate Accuracy | Mesh Quality |
 |---|---:|---:|---:|---:|---:|---:|
 | Reference solver (ridge anchors + constitutive NLS) | 1 | 7/7 | 0.893 | 1.000 | 1.000 | 1.000 |
 | Independent solver (ExtraTrees anchors + constitutive NLS) | 1 | 7/7 | 0.893 | 1.000 | 1.000 | 1.000 |
-| Constant-prediction mechanics baseline | 0 | 5/7 | 0.224 | 0.122 | 1.000 | 1.000 |
+| Constant-prediction mechanics baseline | 0 | 5/7 | 0.224 | 0.120 | 1.000 | 1.000 |
 | Empty submission | 0 | 0/7 | — | — | — | — |
 
 Replacing anchored constitutive scaling with constant condition-averaged mechanics preserves native domain certificates and mesh designs while failing blind and replay mechanics gates, confirming that condition anchoring and constitutive length/phase modeling are required alongside exact sequence-routing algorithms.

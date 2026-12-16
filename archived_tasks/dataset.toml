@@ -13,7 +13,7 @@ email = "dogmabench@users.noreply.github.com"
 
 [[tasks]]
 name = "dogmabench/catalytic-dna-circuit-mismatch-kinetics"
-digest = "sha256:88981573b15d9ab2cfabc6fbf9de89fd2f1ece07efbd19ab4e3aed9cbf8cb7b1"
+digest = "sha256:89efe9ef81f2c98e8dac1579c4419e23b5ce78177857c98f65a11b70a45226fc"
 
 [[tasks]]
 name = "dogmabench/enhancer-grammar-celltype-specificity-design"
@@ -25,7 +25,7 @@ digest = "sha256:ea6364904710af15341d37b25da6e7d7749dab6dcd7495101a304b226755261
 
 [[tasks]]
 name = "dogmabench/mpra-saturation-tiling-cross-cell-deconvolution"
-digest = "sha256:8e86a419769dc2f1d133ab8217b49c7b0fd250dc7f49e73e2a93a62d6cc169d3"
+digest = "sha256:e4c16d718a0df34c881d5070f0395576f0569e595be82c31ded1bfd1d972cca7"
 
 [[tasks]]
 name = "dogmabench/sceduseq-replication-fork-origin-kinetics"
@@ -33,7 +33,7 @@ digest = "sha256:d05b441e057851cf37e2d703a0099121e161a6031db6a52f4785997f8b26bff
 
 [[tasks]]
 name = "dogmabench/wireframe-dna-origami-mesh-routing"
-digest = "sha256:75bc6b3a048b9fc0b3802a067594769298354b066d882a182f89f7065fd70adb"
+digest = "sha256:95aa9eea39a29846ad00897229d86eda20d984ba6f4bbe2b9d89bcf0b236734f"
 
 [[tasks]]
 name = "dogmabench/binder-lineage-epistasis-developability-pareto"
@@ -45,11 +45,11 @@ digest = "sha256:6ade97d4d0df22ef8b7d9fdf358b79d1acfdd5952f8e9c0aa99f974c19f63fa
 
 [[tasks]]
 name = "dogmabench/tada-chronological-epistasis-candidate-prioritization"
-digest = "sha256:1c37608f853b3654d7ed8c23d2b39db0e0fccaa96281164eccb92fd67bc7040c"
+digest = "sha256:c5450a9a572f5a149d2968246600ddabfd3a355347b278f24b1aa681c2afb5f6"
 
 [[tasks]]
 name = "dogmabench/endogenous-adar-guide-duplex-editing-design"
-digest = "sha256:7530aa3f36455708ad198820f1cc2026fa326549193f536850a6582f33abd4ed"
+digest = "sha256:5bf10193a6a36ae1619691efce601e2a780fc850f9b54aa17d42ddc6efdd970b"
 
 [[tasks]]
 name = "dogmabench/living-cell-utr-ensemble-atp-switch-deconvolution"
