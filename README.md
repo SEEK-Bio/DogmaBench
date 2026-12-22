@@ -13,7 +13,7 @@ Source files for the official **DogmaBench** interactive leaderboard and task ex
 
 - `index.html` — main page layout, navigation bar, and citation dialog
 - `app.js` — leaderboard table, domain radar, cost/latency Pareto views, task-by-model gate matrix, and task catalog explorer
-- `data.js` — bundled evaluation metrics across the 15 leaderboard configurations and 46 canonical tasks (410 verification gates)
+- `data.js` — bundled evaluation metrics across the 16 leaderboard configurations and 46 canonical tasks (410 verification gates)
 - `styles.css` — light and dark theme styles
 - `assets/` — brand logos, organization icons, and static media
 - `wrangler.jsonc` — Cloudflare static site configuration

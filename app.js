@@ -23,6 +23,7 @@
     OpenAI:    "#10a37f",
     Google:    "#2563eb",
     Anthropic: "#d97757",
+    Meta:      "#0064e0",
     DeepSeek:  "#4f46e5",
     MiniMax:   "#0891b2",
     Moonshot:  "#7c3aed",
@@ -1267,7 +1268,7 @@ python3 eval/scientific_completion.py --trial-dir &lt;path/to/trial&gt; --task-d
             </div>
             <div class="segmented">
               <button type="button" class="seg-btn" data-cohort-btn="all">All Models (${DATA.models.length})</button>
-              <button type="button" class="seg-btn" data-cohort-btn="rep">Best per Org (8)</button>
+              <button type="button" class="seg-btn" data-cohort-btn="rep">Best per Org (${DATA.models.filter((m) => m.rep).length})</button>
             </div>
           </div>
 
