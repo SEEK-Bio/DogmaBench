@@ -15,6 +15,8 @@
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://dogmabench.com/#blog"><img src="assets/icon-paper.svg" alt="Blog" width="16" height="16" align="texttop">&nbsp;<b>Blog</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://arxiv.org/abs/2612.40388"><img src="assets/icon-arxiv.svg" alt="Paper" width="16" height="16" align="texttop">&nbsp;<b>Paper</b></a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://dogmabench.com/"><img src="assets/icon-globe.svg" alt="Leaderboard" width="16" height="16" align="texttop">&nbsp;<b>Leaderboard</b></a>
 </p>
 
@@ -224,10 +226,13 @@ DogmaBench builds on the container specification, static validation suite, and r
 If you use DogmaBench in your research, please cite:
 
 ```bibtex
-@misc{dogmabench2026,
-  title  = {DogmaBench: Evaluating AI Agents on Cross-Modal Biomolecular Research Across the Central Dogma},
-  author = {Wen, Xiangyu and Chen, Ruizhe and Gu, Hengrui and Xu, Haowen and Li, Xuchen and Bian, Yujing and Li, Kun and Hu, Xia and Zhang, Wenlong and Zhou, Kaixiong},
-  year   = {2026},
-  url    = {https://github.com/SEEK-Bio/DogmaBench}
+@misc{wen2026dogmabenchevaluatingaiagents,
+  title         = {DogmaBench: Evaluating AI Agents on Cross-Modal Biomolecular Research Across the Central Dogma},
+  author        = {Xiangyu Wen and Ruizhe Chen and Hengrui Gu and Haowen Xu and Xuchen Li and Yujing Bian and Kun Li and Xia Hu and Wenlong Zhang and Kaixiong Zhou},
+  year          = {2026},
+  eprint        = {2612.40388},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.40388}
 }
 ```

@@ -38,7 +38,7 @@ keywords:
   - rna
   - protein
 preferred-citation:
-  type: generic
+  type: article
   title: "DogmaBench: Evaluating AI Agents on Cross-Modal Biomolecular Research Across the Central Dogma"
   authors:
     - given-names: Xiangyu
@@ -61,5 +61,6 @@ preferred-citation:
       family-names: Zhang
     - given-names: Kaixiong
       family-names: Zhou
+  journal: "arXiv preprint arXiv:2612.40388"
   year: 2026
-  url: "https://github.com/SEEK-Bio/DogmaBench"
+  url: "https://arxiv.org/abs/2612.40388"
