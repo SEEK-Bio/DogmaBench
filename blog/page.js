@@ -1,4 +1,4 @@
-import { report } from './report.js?v=0.3.9';
+import { report } from './report.js?v=0.4.3';
 import { scaling } from './context.js?v=0.3.9';
 import { mountComposition } from './composition.js?v=0.3.9';
 import { studies } from './studies.js?v=0.3.9';

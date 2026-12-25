@@ -20,7 +20,7 @@ const tiers = [
     ['BioSecBench-Structure', 'https://blog.latch.bio/', '3D protein characterization (58)', 'PDB structures & container', 'No (single modality)', 'Partly (8/58)'],
   ]],
   ['Central Dogma End-to-End', [
-    ['DogmaBench (Ours)', 'https://github.com/SEEK-Bio/DogmaBench', 'DNA (10), RNA (11), Protein (12), Cross-Modal (13)', 'Primary wet-lab files & 8h container', 'Yes (with CLI replay)', 'Yes (+ 1,012 trajectories)'],
+    ['DogmaBench (Ours)', 'https://arxiv.org/abs/2612.40388', 'DNA (10), RNA (11), Protein (12), Cross-Modal (13)', 'Primary wet-lab files & 8h container', 'Yes (with CLI replay)', 'Yes (+ 1,012 trajectories)'],
   ]],
 ];
 
@@ -57,6 +57,7 @@ const header = `
       <span><sup>2</sup> Shanghai Artificial Intelligence Laboratory</span>
     </div>
     <div class="resources">
+      <a href="https://arxiv.org/abs/2612.40388" target="_blank" rel="noreferrer">arXiv Paper</a>
       <a href="https://github.com/SEEK-Bio/DogmaBench" target="_blank" rel="noreferrer">Code & Tasks</a>
       <a href="https://huggingface.co/datasets/SEEK-Bio/DogmaBench" target="_blank" rel="noreferrer">Hugging Face Dataset</a>
       <a href="https://huggingface.co/datasets/SEEK-Bio/DogmaBench-Trajectories" target="_blank" rel="noreferrer">1,012 Agent Trajectories</a>

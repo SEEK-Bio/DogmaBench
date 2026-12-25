@@ -4,6 +4,7 @@ Source files for the official **DogmaBench** interactive leaderboard and task ex
 
 ## Links
 
+- **Paper (arXiv)**: [arxiv.org/abs/2612.40388](https://arxiv.org/abs/2612.40388)
 - **Leaderboard & Task Explorer**: [dogmabench.com](https://dogmabench.com)
 - **Benchmark Code & Tasks (`main` branch)**: [github.com/SEEK-Bio/DogmaBench](https://github.com/SEEK-Bio/DogmaBench)
 - **Benchmark Dataset**: [huggingface.co/datasets/SEEK-Bio/DogmaBench](https://huggingface.co/datasets/SEEK-Bio/DogmaBench)
